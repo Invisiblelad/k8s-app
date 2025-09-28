@@ -1,0 +1,23 @@
+{{- if .Values.webhook.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "k8s-helper-api.fullname" . }}-webhook-cert
+  labels:
+    {{- include "k8s-helper-api.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "k8s-helper-api.fullname" . }}-webhook-tls
+  duration: 2160h
+  renewBefore: 360h
+  subject:
+    organizations:
+      - k8s-helper-api
+  commonName: {{ include "k8s-helper-api.fullname" . }}
+  dnsNames:
+    - {{ include "k8s-helper-api.fullname" . }}
+    - {{ include "k8s-helper-api.fullname" . }}.{{ .Release.Namespace }}
+    - {{ include "k8s-helper-api.fullname" . }}.{{ .Release.Namespace }}.svc
+  issuerRef:
+    name: {{ .Values.webhook.certificate.issuer.name }}
+    kind: {{ .Values.webhook.certificate.issuer.kind }}
+{{- end }}

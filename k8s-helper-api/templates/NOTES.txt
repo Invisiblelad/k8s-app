@@ -1,0 +1,11 @@
+Kubernetes Helper API deployed!
+
+To test locally:
+  kubectl port-forward svc/{{ include "k8s-helper-api.fullname" . }} 8080:8080
+  open http://127.0.0.1:8080/docs
+
+Ingress:
+  http(s)://{{ (index .Values.ingress.hosts 0).host }}
+
+Webhook:
+  TLS certs are handled via cert-manager automatically.

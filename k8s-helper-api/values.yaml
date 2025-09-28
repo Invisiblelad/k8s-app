@@ -1,0 +1,53 @@
+replicaCount: 1
+
+image:
+  repository: invisiblelad/kube-api
+  tag: v2
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+serviceAccount:
+  create: true
+  name: ""
+
+rbac:
+  create: true
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: true
+  podSelector: {}
+  ingress:
+    - from:
+        - podSelector: {}
+  egress:
+    - to:
+        - podSelector: {}
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: kubeapi.kubecredops.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+    # - secretName: k8s-helper-tls
+    #   hosts:
+    #     - k8s-helper.local
+
+webhook:
+  enabled: false
+  failurePolicy: Fail
+  certificate:
+    issuer:
+      name: letsencrypt-prod
+      kind: ClusterIssuer

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "k8s-helper-api.fullname" . }}
+  labels:
+    {{- include "k8s-helper-api.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+  - port: {{ .Values.service.port }}
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app.kubernetes.io/name: {{ include "k8s-helper-api.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
